@@ -1,0 +1,188 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-family:
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Arial,
+    sans-serif;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  opacity: 0.8;
+}
+/* =================== Root Elements =========== */
+:root {
+  /* bg colors */
+  --primary: oklch(0.9 0.17 100);
+  --bg-dark: oklch(0.1 0 264);
+  --bg: oklch(0.2 0 264);
+  --bg-light: oklch(0.22 0 264);
+  --bg-lighter: oklch(0.3 0 264);
+  --bg-light-s: oklch(0.35 0 264);
+
+  /* text colors */
+  --text: oklch(0.96 0 264);
+  --text-muted: oklch(0.76 0 264);
+
+  /* shadows */
+  --shadow-s:
+    inset 0 1px 2px #ffffff30, /* top highlight*/ 0 1px 2px #00000030,
+    /* dark shadow */ 0 2px 4px #00000015; /* soft shadow */
+  --shadow-m:
+    inset 0 1px 2px #ffffff50, /* top highlight*/ 0 2px 4px #00000030,
+    /* dark shadow */ 0 4px 8px #00000015; /* soft shadow */
+  --shadow-l:
+    inset 0 1px 2px #ffffff70, /* top highlight*/ 0 4px 6px #00000030,
+    /* dark shadow */ 0 6px 10px #00000015; /* soft shadow */
+}
+
+.quizz-app {
+  background-color: var(--bg);
+  width: min(800px, 100%);
+  display: grid;
+  place-items: center;
+  color: var(--text);
+}
+
+.points-section {
+  background-color: var(--bg-light);
+  text-align: center;
+  padding: 2rem 0;
+  font-size: 1.4rem;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  text-shadow: 0 0 2px var(--text);
+  font-weight: bold;
+}
+
+.points-section .wrapper p:first-child {
+  color: var(--primary);
+}
+
+.question-section,
+.answers-section,
+.points-section,
+.progress-section {
+  width: 100%;
+}
+
+.question-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid var(--primary);
+  border-top: 1px solid var(--primary);
+}
+
+.question {
+  color: var(--text);
+  text-shadow: none;
+  padding: 1rem;
+  text-align: center;
+}
+
+.answers-section {
+  display: grid;
+  gap: 2rem;
+  padding: 1rem;
+}
+
+.answers-section .answer-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  background-color: var(--bg-light);
+  min-height: 50px;
+  box-shadow: var(--shadow-s);
+  cursor: pointer;
+  transform: none;
+}
+
+.answers-section .answer-btn:hover,
+.answers-section .answer-btn:focus {
+  border: 1px solid var(--primary);
+}
+
+.answers-section .answer-btn.btn-active {
+  opacity: 1;
+  border: 1px solid var(--primary);
+  box-shadow: 0 0 10px var(--primary);
+}
+
+.answers-section .answer-btn.btn-active.wrong-guess {
+  opacity: 1;
+  border: 1px solid red;
+  box-shadow: 0 0 10px red;
+}
+
+.answers-section .answer-btn.btn-active.right-guess,
+.answers-section .answer-btn.right-guess {
+  opacity: 1;
+  border: 1px solid greenyellow;
+  box-shadow: 0 0 10px greenyellow;
+}
+
+.progress-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.progress-section button {
+  background-color: var(--bg-light);
+  border: none;
+  box-shadow: var(--shadow-l);
+  padding: 1rem 3rem;
+}
+
+.submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.submit-btn:disabled:hover {
+  transform: none;
+  color: var(--text);
+}
+
+.hidden {
+  display: none;
+}

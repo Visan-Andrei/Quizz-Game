@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="quizzez.css" />
+    <link rel="stylesheet" href="restart.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <!-- Logo
+
+      Ammount -> num
+        Type Ammount
+
+      Category -> text
+        Select Category 
+
+      Difficulty -> text
+        Easy Medium Hard Extreme
+
+      Type -> text
+        Boolean Multiple
+
+      Start Quiz -->
+
+      <section class="logo-section">
+        <h1>Quiz Game</h1>
+      </section>
+
+      <section class="amount-section">
+        <h2>Select Amount</h2>
+        <div class="amount">
+          <input
+            id="amount"
+            type="number"
+            min="1"
+            max="50"
+            placeholder="Amount"
+          />
+        </div>
+      </section>
+
+      <section class="category-section">
+        <h2>Select Category</h2>
+
+        <div class="carousel-wrapper">
+          <div class="carousel-container">
+            <!-- <button class="category-btn" data-id="1">Category 1</button>
+            <button class="category-btn" data-id="2">
+              Category 2121212121212121212122222222222
+            </button>
+            <button class="category-btn" data-id="3">Category 3</button>
+            <button class="category-btn" data-id="4">Category 4</button>
+            <button class="category-btn" data-id="5">Category 5</button>
+            <button class="category-btn" data-id="6">Category 6</button>
+            <button class="category-btn" data-id="7">Category 7</button>
+            <button class="category-btn" data-id="8">Category 8</button>
+            <button class="category-btn" data-id="9">Category 9</button>
+            <button class="category-btn" data-id="10">Category 10</button> -->
+          </div>
+        </div>
+      </section>
+
+      <section class="difficulty-section">
+        <h2>Select Dificulty</h2>
+
+        <div class="difficulty-options">
+          <button class="option difficulty-btn" data-value="easy">Easy</button>
+          <button class="option difficulty-btn" data-value="medium">
+            Medium
+          </button>
+          <button class="option difficulty-btn" data-value="hard">Hard</button>
+        </div>
+      </section>
+
+      <section class="type-section">
+        <h2>Select Type</h2>
+        <div class="type-option">
+          <button class="option type-btn" data-value="boolean">Boolean</button>
+          <button class="option type-btn" data-value="multiple">
+            Multiple
+          </button>
+        </div>
+      </section>
+
+      <section class="start-section">
+        <button class="start-btn">Start Game</button>
+      </section>
+    </div>
+
+    <div class="quizz-app hidden">
+      <section class="points-section">
+        <div class="wrapper">
+          <p>Score :</p>
+          <p id="score">0</p>
+        </div>
+        <div class="wrapper">
+          <p>Round :</p>
+          <p id="round">1</p>
+        </div>
+      </section>
+      <section class="question-section">
+        <h1 class="question">Question</h1>
+      </section>
+      <section class="answers-section">
+        <!-- <buton class="answer-btn btn-active">answer 1</buton>
+        <buton class="answer-btn">answer 2</buton>
+        <buton class="answer-btn">answer 3</buton>
+        <buton class="answer-btn">answer 4</buton> -->
+      </section>
+      <section class="progress-section">
+        <button class="submit-btn">Submit</button>
+        <button class="next-btn hidden">Next</button>
+      </section>
+    </div>
+
+    <section class="restart-app hidden">
+      <div class="score-details">
+        <h1 class="final-score">Your Final Score is 20</h1>
+        <h2 class="procent">98%</h2>
+      </div>
+      <button id="restart">Go To Main Menu</button>
+    </section>
+  </body>
+</html>

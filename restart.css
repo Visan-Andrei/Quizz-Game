@@ -1,0 +1,35 @@
+.restart-app {
+  background-color: var(--bg);
+  width: min(800px, 100%);
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  display: grid;
+  gap: 16rem;
+  padding: 5rem;
+  border: 1px solid var(--primary);
+  border-radius: 15%;
+}
+
+.score-details {
+  font-size: 1.5rem;
+  display: grid;
+  place-items: center;
+  gap: 2rem;
+}
+
+.restart-app button {
+  width: auto;
+  padding: 1rem 2rem;
+  background-color: var(--bg-lighter);
+  color: var(--primary);
+  border: none;
+  box-shadow: var(--shadow-l);
+  font-size: 1.1rem;
+  border-radius: 10px;
+  opacity: 1;
+}
+
+.hidden {
+  display: none;
+}

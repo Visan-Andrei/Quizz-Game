@@ -1,0 +1,309 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-family:
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Arial,
+    sans-serif;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  opacity: 0.8;
+}
+/* =================== Root Elements =========== */
+:root {
+  /* bg colors */
+  --primary: oklch(0.9 0.17 100);
+  --bg-dark: oklch(0.1 0 264);
+  --bg: oklch(0.2 0 264);
+  --bg-light: oklch(0.22 0 264);
+  --bg-lighter: oklch(0.3 0 264);
+  --bg-light-s: oklch(0.35 0 264);
+
+  /* text colors */
+  --text: oklch(0.96 0 264);
+  --text-muted: oklch(0.76 0 264);
+
+  /* shadows */
+  --shadow-s:
+    inset 0 1px 2px #ffffff30, /* top highlight*/ 0 1px 2px #00000030,
+    /* dark shadow */ 0 2px 4px #00000015; /* soft shadow */
+  --shadow-m:
+    inset 0 1px 2px #ffffff50, /* top highlight*/ 0 2px 4px #00000030,
+    /* dark shadow */ 0 4px 8px #00000015; /* soft shadow */
+  --shadow-l:
+    inset 0 1px 2px #ffffff70, /* top highlight*/ 0 4px 6px #00000030,
+    /* dark shadow */ 0 6px 10px #00000015; /* soft shadow */
+}
+
+/* =========== Design Begins Here ============ */
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background-color: var(--bg-dark);
+}
+
+h1 {
+  color: var(--primary);
+  text-shadow: 0 0 5px var(--primary);
+}
+h2 {
+  color: var(--text);
+}
+
+button:hover {
+  transform: scale(1.1);
+  transition: transform 0.2s ease;
+  color: var(--primary);
+}
+
+.app {
+  background-color: var(--bg);
+  width: min(500px, 100%);
+  /* min-height: 600px; */
+  display: grid;
+  padding: 1rem;
+  border-radius: 1.5em;
+  gap: 2rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.logo-section {
+  background-color: var(--bg-lighter);
+  color: var(--text);
+  font-size: 1.5rem;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  letter-spacing: 8px;
+  box-shadow: var(--shadow-l);
+  border: 1px solid var(--bg-dark);
+  border-radius: 1.5rem 1.5rem 0 0;
+  padding-bottom: 0.5rem;
+}
+
+.amount-section,
+.difficulty-section,
+.type-section,
+.category-section {
+  background-color: var(--bg-light);
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+/* Hide scroll on Google/Safari */
+.amount-section .amount input::-webkit-outer-spin-button,
+.amount-section .amount input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Hide scroll on Mozilla
+.amount-section .amount input {
+  -moz-appearance: textfield;
+} */
+
+.amount-section .amount input {
+  width: 100%;
+  height: 50px;
+  background-color: var(--bg-lighter);
+  border: none;
+  padding-left: 1rem;
+  color: var(--text);
+  font-size: 1.1rem;
+  border-radius: 1rem;
+  box-shadow: var(--shadow-s);
+}
+
+.amount-section .amount input::placeholder {
+  color: var(--text-muted);
+}
+
+.difficulty-options,
+.type-option {
+  display: flex;
+  justify-content: space-around;
+}
+
+.option {
+  width: min(100px, 100%);
+  background-color: var(--bg-lighter);
+  color: var(--text);
+  border: none;
+  padding: 1rem;
+  border-radius: 10%;
+  box-shadow: var(--shadow-s);
+}
+
+.start-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 1rem;
+}
+
+.start-section button {
+  width: auto;
+  padding: 1rem 2rem;
+  background-color: var(--bg-lighter);
+  color: var(--primary);
+  border: none;
+  box-shadow: var(--shadow-l);
+  font-size: 1.1rem;
+  border-radius: 10px;
+}
+
+.start-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.start-btn:disabled:hover {
+  transform: none;
+}
+
+/* ====== Carousel Logic =============== */
+.carousel-wrapper {
+  width: 100%;
+  overflow: hidden;
+}
+
+.carousel-container {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 1.2rem;
+  padding-bottom: 0.5rem;
+
+  overflow-x: auto; /* <-- IMPORTANT */
+  overflow-y: hidden; /* <-- IMPORTANT */
+
+  scroll-behavior: smooth;
+}
+
+.carousel-container::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-container {
+  cursor: grab;
+}
+
+.carousel-container:active {
+  cursor: grabbing;
+}
+
+.category-btn {
+  border-radius: 30px;
+  height: 100px;
+  min-width: 200px;
+  padding: 1rem;
+  /* display: flex;
+  align-items: center;
+  justify-content: center; */
+  background-color: var(--bg-lighter);
+  color: var(--text);
+  border: none;
+  box-shadow: var(--shadow-l);
+
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  text-align: center;
+  text-overflow: ellipsis;
+
+  font-size: clamp(0.8rem, 2vw, 1rem);
+
+  transition: font-size 0.2s ease-in-out;
+}
+
+.category-btn:hover {
+  transform: none;
+
+  color: var(--primary);
+  font-size: 1.1rem;
+}
+
+h1,
+h2,
+.category-btn {
+  user-select: none;
+}
+
+/* ============ Utility / State Classes ========== */
+
+.active {
+  background-color: var(--bg-light-s);
+  color: var(--primary);
+  box-shadow: var(--shadow-l);
+  opacity: 1;
+}
+/* ============ Media Queries ================= */
+
+@media (max-width: 600px) {
+  .difficulty-options {
+    flex-direction: column;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .type-option {
+    width: 100%;
+  }
+  .difficulty-section,
+  .amount-section,
+  .type-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .amount {
+    width: 100%;
+  }
+  h1 {
+    font-size: 2.5rem;
+  }
+}
